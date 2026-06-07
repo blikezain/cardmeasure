@@ -1,0 +1,59 @@
+# Calibration
+calibration:
+  images_glob: "calibration/images/*.jpg"
+  output_pkl: "calibration/camera_params.pkl"
+  board_size: [9, 7]            # inner corners (cols, rows)
+  subpix_window: [11, 11]
+
+# Data
+data:
+  coco_json: "data/annotations.json"
+  raw_images: "data/raw"
+  seed: 42
+  splits: {train: 0.70, val: 0.20, test: 0.10}
+
+# Model
+model:
+  encoder: "timm-mobilenetv3_large_100"
+  encoder_weights: "imagenet"
+  input_size: [512, 512]
+  classes: 1
+
+# Training
+training:
+  epochs: 100
+  batch_size: 4
+  num_workers: 0
+  optimizer: "adamw"
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: "cosine"
+  T_max: 100
+  eta_min: 1.0e-6
+  loss_alpha: 0.5               # Focal weight
+  loss_beta: 0.5                # Dice weight
+  focal_gamma: 2.0
+  focal_alpha_param: 0.25
+  dice_smooth: 1.0
+
+# Early stopping
+early_stopping:
+  patience: 15
+  min_delta: 0.001
+  monitor: "val_iou"
+
+# Output
+output:
+  checkpoint: "outputs/best_model.pth"
+  accuracy_csv: "outputs/accuracy_table.csv"
+  demo_dir: "outputs/demo_results"
+
+# Metrology
+aruco:
+  dictionary: "DICT_4X4_50"
+  marker_id: 0
+  marker_size_mm: 29.97
+
+card:
+  true_width_mm: 85.60
+  true_height_mm: 53.98
